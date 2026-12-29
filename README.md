@@ -24,7 +24,7 @@
 <br />
 
 <div align="center">
-  <img src="./assets/demo-register.gif" width="480" alt="Chat-Easyy registration flow" />
+  <img src="./assets/reg.png" width="480" alt="Chat-Easyy registration flow" />
   <p><i>Register in seconds — name, email, password, done.</i></p>
 </div>
 
@@ -52,7 +52,7 @@ part that has to feel instant — delivering messages the moment they're sent.
 - Friend list doubles as your contact list — tap a name, start chatting
 
 <div align="center">
-  <img src="./assets/demo-chat.gif" width="480" alt="Chat-Easyy contact list and chat window" />
+  <img src="./assets/homy.png" width="480" alt="Chat-Easyy contact list and chat window" />
 </div>
 
 ### 💬 Real-time messaging

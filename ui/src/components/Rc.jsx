@@ -1,40 +1,52 @@
-import React, { useState } from 'react'
-import "../css/Rc.css"
-import Notpop from './Notpop'
-import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
-const Rc = () => {
-const nav = useNavigate()
-const [name,setName] = useState("")
-const [email,setEmail] = useState("")
-const [pass,setPass] = useState("")
-const[notpop,setNotpop] = useState(false)
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import AuthShell from "./AuthShell";
+import Al from "./Al";
+import Notpop from "./Notpop";
 const bkuri = import.meta.env.VITE_BACK;
-const HandleRcClick =  async (e) =>{
-  e.preventDefault()
-  if(email && name && pass){
-      
-    console.log(name,"",email,"",pass)
 
-const res = await axios.post(`${bkuri}/api/users/register`,{name:name,email:email,password:pass})
+const Rc = () => {
+  const nav = useNavigate();
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
-nav("/login")
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.password) return setError("Fill in all three fields.");
+    setError("");
+    setLoading(true);
+    try {
+      const { data } = await axios.post(`${bkuri}/api/users/register`, form);
+      if (data.status !== "t") return setError(data.mess);
+      nav("/login", { state: { email: form.email } });
+    } catch {
+      setError("Couldn’t reach the server. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  }setNotpop(true)
-    
-}
   return (
-    <div className='Rcbox1'>
-        <div className="Rcnamebox">REGISTER</div>
-        <div className="Rcbox2">
-            <input type="text" className='Rci' placeholder='Enter the name' value={name} onChange={(e)=>{setName(e.target.value)}}/>
-            <input type="text" className='Rci'  placeholder='Enter the email' value={email} onChange={(e)=>{setEmail(e.target.value)}}/>
-            <input type="text" className='Rci' placeholder='Enter the password' value={pass} onChange={(e)=>{setPass(e.target.value)}}/>
-        </div>
-        <button onClick={HandleRcClick} className='RegiterBut'>Create Account</button>
-        {notpop ? <Notpop setNotpop={setNotpop} /> : null }
-    </div>
-  )
-}
-
-export default Rc
+    <AuthShell>
+      <form className="card form" onSubmit={submit} noValidate>
+        <h2>Register</h2>
+        <label>Name<input value={form.name} onChange={set("name")} /></label>
+        <label>Email<input type="email" value={form.email} onChange={set("email")} /></label>
+        <label>Password
+          <span className="pass">
+            <input type={show ? "text" : "password"} value={form.password} onChange={set("password")} />
+            <button type="button" className="white" onClick={() => setShow(!show)}>{show ? "Hide" : "Show"}</button>
+          </span>
+        </label>
+        <Notpop text={error} />
+        <button disabled={loading}>{loading ? <Al /> : "Create account"}</button>
+        <button type="button" className="pink" onClick={() => nav("/login")}>I have an account</button>
+      </form>
+    </AuthShell>
+  );
+};
+export default Rc;

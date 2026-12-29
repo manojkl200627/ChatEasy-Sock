@@ -1,11 +1,2 @@
-import React from 'react'
-
-const Al = () => {
-  return (
-    <div>
-    Loading
-    </div>
-  )
-}
-
-export default Al
+const Al = () => <span className="spin" role="status" aria-label="Loading" />;
+export default Al;

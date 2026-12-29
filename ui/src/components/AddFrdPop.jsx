@@ -1,54 +1,54 @@
-import React, { useState,useEffect } from 'react'
-import "../css/AddFrdPop.css"
-import axios from 'axios'
-const AddFrdPop = ({setadd}) => {
-
-const [email,setEmail] = useState("")
-const [currentUser, setCurrentUser] = useState(null);
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import Al from "./Al";
+import Notpop from "./Notpop";
 const bkuri = import.meta.env.VITE_BACK;
-useEffect(() => {
-    const u = JSON.parse(localStorage.getItem("user") || "null");
-    if (u && u._id) {
-      console.log("Current user:", u._id);
-      setCurrentUser(u._id);
-    }
+
+const AddFrdPop = ({ setadd, currentUser, contacts, onAdded }) => {
+  const ref = useRef();
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!ref.current.open) ref.current.showModal();
   }, []);
 
-const HandleAddfrdCkick=async ()=>{
-
-
-try {
-
-    const res = await axios.post(`${bkuri}/api/users/frds/${currentUser}`,{email})
-    setadd(false)
-    window.location.reload()
-} catch (error) {
-    console.log(error)
-}
-    
-}
-const HandleAddfrdCkick2 =(e)=>{
-    
-    setadd(false)
-    window.location.reload()
-}
+  const add = async (e) => {
+    e.preventDefault();
+    const typed = email.trim().toLowerCase();
+    const same = (u) => u.email?.toLowerCase() === typed;
+    if (!typed) return setError("Enter your friend’s email.");
+    if (contacts.some(same)) return setError("You’re already friends.");
+    setBusy(true);
+    setError("");
+    try {
+      // Check the account exists first, so a typo is never saved
+      const { data: users } = await axios.get(`${bkuri}/api/users/allusers/${currentUser}`);
+      const found = users.find(same);
+      if (!found) return setError("No other account uses that email.");
+      await axios.post(`${bkuri}/api/users/frds/${currentUser}`, { email: found.email });
+      onAdded(found);
+    } catch {
+      setError("Couldn’t add your friend. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <div className='mainbox1afp'>
-    
-            
-        
-        
-        <div className="boxAfp2">
-            <div className="namboxadp">Add Friend</div>
-           
-        
-                <input className='inputaf' type="text" value={email} onChange={(e)=>{setEmail(e.target.value)}}/>
-                <button className='buttaf' onClick={HandleAddfrdCkick}>ADD</button>
-                <button className='buttaf' onClick={HandleAddfrdCkick2}>CLOSE</button>
+    <dialog ref={ref} className="card" onClose={() => setadd(false)}>
+      <form onSubmit={add} noValidate>
+        <h2>Add friend</h2>
+        <input type="email" autoFocus aria-label="Friend’s email" placeholder="friend@example.com"
+          value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Notpop text={error} />
+        <div className="row">
+          <button type="button" className="white" onClick={() => setadd(false)}>Close</button>
+          <button className="mint" disabled={busy}>{busy ? <Al /> : "Add friend"}</button>
         </div>
-    </div>
-  )
-}
-
-export default AddFrdPop
+      </form>
+    </dialog>
+  );
+};
+export default AddFrdPop;

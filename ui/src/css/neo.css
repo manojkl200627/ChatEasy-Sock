@@ -1,0 +1,68 @@
+:root{--ink:#111;--sky:#a9dcff;--sun:#ffd23f;--pink:#ff7aa8;--mint:#6ee7a0;--white:#fff;--edge:3px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px/1.45 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:var(--sky) radial-gradient(#1113 1.5px,transparent 1.5px) 0 0/22px 22px}
+h1,h2,.logo{font-family:'Press Start 2P',monospace;line-height:1.5}
+input{font:inherit;width:100%;min-width:0;padding:12px 14px;border:var(--edge);border-radius:8px;background:var(--white);transition:.15s}
+input:focus{outline:0;box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+button{font:800 16px 'Bricolage Grotesque',sans-serif;color:var(--ink);padding:11px 18px;border:var(--edge);border-radius:8px;background:var(--sun);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+button:active:not(:disabled){transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+.pink{background:var(--pink)}.white{background:var(--white)}.mint{background:var(--mint)}
+.card{background:var(--white);border:var(--edge);border-radius:12px;box-shadow:8px 8px 0 var(--ink)}
+.note{padding:10px 12px;border:var(--edge);border-radius:8px;background:var(--pink);font-weight:800;animation:shake .4s}
+.note.ok{background:var(--mint);animation:pop .3s}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--ink);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+
+.auth{min-height:100dvh;display:grid;grid-template-columns:1fr minmax(0,420px);gap:64px;align-items:center;max-width:1040px;margin:auto;padding:32px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin-bottom:28px;text-shadow:5px 5px 0 var(--white)}
+.demo{display:flex;flex-direction:column;gap:16px;max-width:380px}
+.demo .msg{animation:pop .4s both,bob 3s ease-in-out infinite}
+.form{display:flex;flex-direction:column;gap:14px;padding:28px;animation:drop .45s both}
+.form h2{font-size:22px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:800}
+.pass{display:flex;gap:10px}
+
+.app{height:100dvh;display:flex;flex-direction:column;gap:18px;padding:20px;max-width:1200px;margin:auto}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--sun)}
+.logo{font-size:18px;margin-right:auto}
+.pill{border:var(--edge);border-radius:99px;padding:2px 12px;background:var(--mint);font-weight:800;font-size:13px}
+.pill.off{background:var(--pink);animation:blink 1s infinite}
+.panes{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px}
+.side,.chat{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.side{padding:14px;gap:12px}
+.friends{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 8px 8px 4px}
+.friend{display:flex;align-items:center;gap:10px;text-align:left;background:var(--white);flex-shrink:0;overflow-wrap:anywhere}
+.friend.active{background:var(--sun)}
+.face{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border:var(--edge);border-radius:50%;background:var(--sky);text-transform:uppercase}
+.badge{margin-left:auto;background:var(--pink);border:2px solid var(--ink);border-radius:99px;padding:0 8px;animation:pop .3s}
+.head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:var(--edge);background:var(--pink);font-size:20px;font-weight:800}
+.back{display:none}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:18px;background:#eef8ff}
+.msg{align-self:flex-start;max-width:75%;padding:10px 14px;border:var(--edge);border-radius:14px 14px 14px 0;background:var(--white);box-shadow:4px 4px 0 var(--ink);overflow-wrap:anywhere;white-space:pre-wrap;animation:pop .25s both}
+.msg.me{align-self:flex-end;border-radius:14px 14px 0 14px;background:var(--mint)}
+.empty{margin:auto;text-align:center;padding:24px;font-weight:800;display:flex;flex-direction:column;gap:14px;align-items:center}
+.emojis{display:flex;gap:10px;padding:12px 14px 0;border-top:var(--edge)}
+.emojis button{padding:4px 10px;background:var(--white)}
+.send{display:flex;gap:12px;padding:14px}
+
+dialog{margin:auto;width:min(420px,92vw);padding:24px;color:var(--ink);animation:drop .35s}
+dialog::backdrop{background:#1119}
+dialog form{display:flex;flex-direction:column;gap:16px}
+dialog h2{font-size:18px}
+.row{display:flex;gap:12px;justify-content:flex-end}
+
+@keyframes pop{from{opacity:0;transform:scale(.6)}70%{transform:scale(1.05)}}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-3deg)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes bob{50%{translate:0 -6px}}
+@keyframes spin{to{rotate:1turn}}
+@keyframes blink{50%{opacity:.5}}
+@media(max-width:760px){
+ .auth{grid-template-columns:1fr;gap:28px;padding:20px}.demo{display:none}
+ .app{padding:10px;gap:12px}.panes{grid-template-columns:minmax(0,1fr)}
+ .panes:not(.open) .chat,.panes.open .side{display:none}
+ .back{display:block;padding:4px 12px}.logo{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
