@@ -1,4 +1,5 @@
 
+
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
@@ -16,29 +17,27 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
-      "http://localhost:4200",
+      "https://chateasyy.netlify.app",
      "https://datechatweb2-o.onrender.com",
      "https://date-chat-2-o-f.onrender.com",
       "http://localhost:3000",
       "http://localhost:5173",
-     "https://chateasyy.netlify.app"
     ],
     credentials: true,
   })
 );
 
-// Connect MongoDB
+
 connectDB();
 
-// Routes
+
 app.use("/api/users", userRoute);
 app.use("/api/mes", messRoute);
 
 app.get("/", (req, res) => {
-  res.send("<h1>✅ Chat Server Running</h1>");
+  res.send("<h1>Chat Server Running</h1>");
 });
 
-// HTTP + Socket server
 const server = http.createServer(app);
 
 const io = new Server(server, {
@@ -58,19 +57,19 @@ const io = new Server(server, {
 global.onlineUsers = new Map();
 
 io.on("connection", (socket) => {
-  console.log("⚡ Client connected:", socket.id);
+ 
 
   // Register user with socket ID
   socket.on("add-user", (userId) => {
     if (userId) {
       onlineUsers.set(userId, socket.id);
-      console.log(`✅ User ${userId} registered with socket ${socket.id}`);
+     
     }
   });
 
   // Handle sending messages
   socket.on("send-msg", (data) => {
-    console.log("📨 Message from:", data.from, "to:", data.to);
+
 
     const sendUserSocket = onlineUsers.get(data.to);
     if (sendUserSocket) {
@@ -79,7 +78,7 @@ io.on("connection", (socket) => {
         from: data.from,
         fromSelf: false,
       });
-      console.log(`➡️ Sent to recipient ${data.to} (${sendUserSocket})`);
+
     }
 
     // Echo back to sender
@@ -88,23 +87,23 @@ io.on("connection", (socket) => {
       from: data.from,
       fromSelf: true,
     });
-    console.log(`⬅️ Echoed back to sender ${data.from} (${socket.id})`);
+  
   });
 
   // Handle disconnect
   socket.on("disconnect", () => {
-    console.log("❌ Client disconnected:", socket.id);
+    console.log("Client disconnected:", socket.id);
     for (let [userId, sockId] of onlineUsers.entries()) {
       if (sockId === socket.id) {
         onlineUsers.delete(userId);
-        console.log(`🗑️ Removed user ${userId} from online users`);
+
         break;
       }
     }
   });
 });
 
-// Start server
+
 server.listen(port, () => {
-  console.log(`🚀 Server running on port ${port}`);
+  console.log(`Server running on port ${port}`);
 });
