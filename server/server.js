@@ -17,6 +17,7 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
+      "https://madechateasy.onrender.com",
       "https://chateasyy.netlify.app",
      "https://datechatweb2-o.onrender.com",
      "https://date-chat-2-o-f.onrender.com",
