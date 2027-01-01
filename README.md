@@ -17,7 +17,7 @@
 ![license](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 ![made by](https://img.shields.io/badge/made%20by-you-orange?style=flat-square)
 
-**[🔗 Live Demo](https://chateasyy.netlify.app/)**
+**[🔗 Live Demo](https://madechateasy.onrender.com)**
 
 </div>
 
